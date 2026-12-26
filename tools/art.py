@@ -5,7 +5,8 @@
 
 Originals are cached in .art_cache/ (git-ignored); delete one to repaint it. Needs: pip install pillow
 Output: docs/art/*.jpg, docs/art/logo.png, docs/art/logo-256.png (also the Steam Workshop thumbnail).
-The cover is painted first and sent along with the other scenes, so they share its light and palette.
+The first portrait sets the light and palette for the others. The cover is painted last from all six portraits, so it
+shows exactly the six units of this mod.
 """
 import base64
 import io
@@ -30,19 +31,32 @@ said otherwise, soldiers wear lorica segmentata. Historically accurate equipment
 faces. No text, letters, numbers, logos, watermark, border or frame anywhere."""
 
 ART = {
-    'cover': ('16:9', '2K', """Wide establishing shot. A disciplined line of legionaries with curved red rectangular scuta and
-Imperial Gallic helmets advances out of cold morning mist. Right of centre an aquilifer raises a golden legionary eagle
-standard. Keep the left third dark and calm, mostly mist and distant standards, because a title goes there.""" + STYLE),
+    'cover': ('16:9', '2K', """Heroic group key art of exactly six Roman soldiers and nobody else, one for each attached
+portrait, keeping each one's face, armour, headgear and equipment recognisable. They stand shoulder to shoulder in a
+shallow wedge, full figures, facing the viewer, each clearly different from the next:
+1. the line legionary, holding two pila;
+2. the scarred old veteran, braced behind his scutum;
+3. the eagle bearer in his animal pelt, at the centre and slightly raised, holding the golden eagle standard high;
+4. the Praetorian guardsman with crested helmet and drawn gladius;
+5. the heavily armoured legionary with segmented arm guard, the bulkiest of the six;
+6. the veteran of the German wars in mail and cloak, leaning forward, ready to charge.
+Setting: the city of Rome at the height of the Empire, early morning. Marble temples with columns, a triumphal arch and
+crimson banners rise behind them in golden haze, over broad paved steps. No crowd and no other soldiers. Place the group
+in the right two thirds. Keep the left third dark and calm, shadowed architecture only, because a title goes there.
+""" + STYLE),
     'legionaria': ('3:4', '1K', """Portrait of a line legionary mid-throw with a pilum, a second pilum held behind his
 scutum, comrades in ranks behind him.""" + STYLE),
     'evocata': ('3:4', '1K', """Portrait of grizzled veteran legionaries locked in a tight shield wall, scuta overlapping,
 one scarred older face watching over the rim. Immovable, defensive.""" + STYLE),
-    'aquilae': ('3:4', '1K', """Portrait of the aquilifer of the First Cohort in an animal pelt over his helmet, raising the
-golden eagle standard, with a deep mass of soldiers around him.""" + STYLE),
+    'aquilae': ('3:4', '1K', """Portrait of the aquilifer of the First Cohort in a lion pelt over his helmet. Both hands grip
+one single pole topped by one golden eagle, the only eagle in the picture. A deep dense mass of soldiers with shields
+packs in around him.""" + STYLE),
     'praetorii': ('3:4', '1K', """Portrait of a Praetorian guardsman stepping forward with drawn gladius, crested Attic style
 helmet, fine armour, large shield. Few men, lethal, poised.""" + STYLE),
-    'clibanariorum': ('3:4', '1K', """Portrait of an extremely heavily armoured legionary: lorica segmentata, segmented arm
-guard (manica) on the sword arm, reinforced helmet with cross braces, greaves. A wall of steel.""" + STYLE),
+    'clibanariorum': ('3:4', '1K', """Portrait of the most heavily armoured legionary in the army, massive and bulky, filling
+the frame from the knees up. His whole sword arm, from shoulder to wrist, is covered by a manica: many narrow overlapping
+horizontal steel bands, like an armadillo, with no bare skin on that arm. Lorica segmentata, thick helmet with crossed
+iron reinforcing bars over the skull, steel greaves, big scutum held in front. No cloak. A wall of steel.""" + STYLE),
     'germanica': ('3:4', '1K', """Portrait of a veteran of the German wars charging through a dark wet forest edge, wearing
 mail (lorica hamata), gladius drawn, shield forward, cloak flying.""" + STYLE),
     'formation': ('21:9', '2K', """High wide view of a full Roman legion deployed in three ordered lines on a misty plain,
@@ -53,9 +67,10 @@ seen from the front, with a simple iron rim. Embossed metal relief, strong clean
 pixels, centred, filling most of the frame, plain very dark iron-grey background. No text, letters, numbers,
 watermark, or modern or 20th century symbols."""),
 }
+UNITS = ('legionaria', 'evocata', 'aquilae', 'praetorii', 'clibanariorum', 'germanica')
 
 
-def paint(name, ref=None):
+def paint(name, refs=()):
     ratio, size, text = ART[name]
     path = CACHE / f'{name}.png'
     if path.exists():
@@ -64,8 +79,9 @@ def paint(name, ref=None):
     if not key:
         raise SystemExit('set GEMINI_API_KEY first')
     parts = [{'text': text}]
-    if ref:
+    if len(refs) == 1:
         parts[0]['text'] += ' Match the light, palette and brushwork of the attached painting, not its composition.'
+    for ref in refs:
         parts.append({'inline_data': {'mime_type': 'image/png', 'data': base64.b64encode(ref.read_bytes()).decode()}})
     body = json.dumps({'contents': [{'role': 'user', 'parts': parts}],
                        'generationConfig': {'responseModalities': ['IMAGE'],
@@ -92,10 +108,11 @@ def paint(name, ref=None):
 def main():
     CACHE.mkdir(exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
-    cover = paint('cover')
+    first = paint('legionaria')
     with ThreadPoolExecutor(3) as ex:
-        jobs = {n: ex.submit(paint, n, None if n == 'logo' else cover) for n in ART if n != 'cover'}
-    paths = {'cover': cover, **{n: j.result() for n, j in jobs.items()}}
+        jobs = {n: ex.submit(paint, n, () if n == 'logo' else (first,)) for n in ART if n not in ('cover', 'legionaria')}
+    paths = {'legionaria': first, **{n: j.result() for n, j in jobs.items()}}
+    paths['cover'] = paint('cover', [paths[n] for n in UNITS])
     for name, path in paths.items():
         img = Image.open(path)
         if name == 'logo':

@@ -1,5 +1,7 @@
 # DeI Imperial Legions
 
+![The six Imperial legion units standing together in ancient Rome](docs/art/cover.jpg)
+
 > **Unofficial.** This is a submod of Divide et Impera (DeI) for Total War: Rome II, but not an official one. The DeI
 > team didn't make, endorse or review it, so please report problems
 > [here](https://github.com/vishwajeetv/dei-imperial-legions/issues), not to them.
@@ -46,7 +48,7 @@ python tools/build.py "C:\Program Files (x86)\Steam\steamapps\workshop\content\2
 ```
 
 The numbers are in the `DESIGN` table at the top of [`tools/build.py`](tools/build.py). The last build used the DeI
-files dated 5 September 2026. [`tools/art.py`](tools/art.py) paints the cover and logo with Google's Nano Banana Pro
+files dated 5 September 2026. [`tools/art.py`](tools/art.py) paints the cover, logo and unit portraits with Google's Nano Banana Pro
 (it needs a `GEMINI_API_KEY`). The page follows its own small [design system](https://vishwajeetv.github.io/dei-imperial-legions/docs/design-system.html).
 
 ## Credits

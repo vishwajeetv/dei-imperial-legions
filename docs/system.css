@@ -52,15 +52,14 @@ code{font-size:.9em;color:var(--bone);overflow-wrap:anywhere}
 .btn:focus-visible{outline-offset:-6px;outline-color:var(--night)}
 .btns{display:flex;flex-wrap:wrap;gap:14px}
 
-/* hero: drawn shield wall, covered by the painting when it exists */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(92vh,860px);display:flex;align-items:flex-end;padding:0 var(--gutter);background:linear-gradient(#6d5a58,#3a2325 46%,var(--night))}
-.hero>svg,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#120d0ef2 8%,#120d0eb8 38%,#120d0e00 66%),linear-gradient(#120d0e00 55%,var(--night))}
-.hero .in{width:100%;padding:220px 0 64px}
-.hero h1{font-size:var(--t-hero);max-width:10ch}
-.hero p{font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--bone);max-width:38ch;margin:22px 0 30px}
-
-@media(max-width:820px){.hero{min-height:760px}.hero>svg,.hero>img{height:62%}.hero::after{background:linear-gradient(#120d0e00 22%,var(--night) 60%)}.hero .in{padding-top:380px}}
+/* hero: the six units stay fully visible; the title sits in the dark left of the painting */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(600px,46vw,900px);display:flex;align-items:center;padding:0 var(--gutter)}
+.hero>img{position:absolute;top:0;right:0;width:80%;aspect-ratio:16/9;object-fit:cover;z-index:-1;-webkit-mask:linear-gradient(90deg,#0000 4%,#000 34%),linear-gradient(#000 78%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000 4%,#000 34%) intersect,linear-gradient(#000 78%,#0000)}
+.hero .in{width:100%;max-width:none;padding:48px 0}
+.hero h1{font-size:clamp(42px,6.8vw,124px);width:min-content}
+.hero p{font-size:clamp(19px,1.7vw,24px);line-height:1.45;color:var(--bone);max-width:min(34ch,32vw);margin:22px 0 30px}
+.hero .btns{max-width:42vw}
+@media(max-width:960px){.hero{min-height:0}.hero>img{width:100%;aspect-ratio:6/5;object-position:97% 50%;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}.hero .in{padding:calc(100vw/1.2 - 28px) 0 48px}.hero p,.hero .btns{max-width:none}}
 
 /* notice */
 .notice{background:var(--crimson);color:var(--bone);padding:22px var(--gutter)}.notice p{max-width:none;margin:0}.notice a:hover{color:var(--bone);text-decoration-thickness:3px}
