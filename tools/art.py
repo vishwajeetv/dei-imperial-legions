@@ -61,13 +61,14 @@ iron reinforcing bars over the skull, steel greaves, big scutum held in front. N
 mail (lorica hamata), gladius drawn, shield forward, cloak flying.""" + STYLE),
     'formation': ('21:9', '2K', """High wide view of a full Roman legion deployed in three ordered lines on a misty plain,
 cohorts as distinct blocks, eagle standard at the rear centre.""" + STYLE),
-    'logo': ('1:1', '1K', """Emblem for a serious historical strategy game mod about the legions of Imperial Rome at the height of
-their power: disciplined, overwhelming strength, monumental and austere. A massive curved crimson scutum with a thick riveted
-steel rim carries one large golden eagle, wings fully spread, inside a golden laurel wreath. Two whole gladii cross in an X
-behind the shield, hidden by it except at the ends: ivory and brass hilts beyond the upper corners, steel points beyond the
-lower corners, well away from the eagle. Embossed metal relief, lit from the upper left, strong symmetrical silhouette readable
-at 64 pixels, centred, plain very dark iron-grey background. No coins, arrows, broken weapons, glow, text, letters, numbers,
-watermark, or modern or 20th century symbols."""),
+    'logo': ('1:1', '1K', """Emblem for a serious historical strategy game mod about the legions of Imperial Rome: a historically
+accurate first century AD legionary scutum, like the Dura-Europos shield and Trajan's Column. A TALL upright rectangle, height
+about 1.7 times its visible width, strongly curved from side to side like a section of a barrel, narrow riveted brass edge
+binding, deep crimson face. Exactly in the centre a domed iron boss on a square riveted plate. Above the boss a golden eagle
+with spread wings inside a golden laurel wreath, whole and untouched. Around and below the boss golden Roman wings and
+thunderbolts, mirrored left and right. Embossed gold relief, monumental and austere, lit from the upper left, readable at 64
+pixels, the shield filling the image height, plain very dark iron-grey background, nothing else in the picture. No coins,
+spears, glow, text, letters, numbers, watermark, or modern or 20th century symbols."""),
 }
 UNITS = ('legionaria', 'evocata', 'aquilae', 'praetorii', 'clibanariorum', 'germanica')
 
