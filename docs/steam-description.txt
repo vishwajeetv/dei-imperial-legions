@@ -1,0 +1,28 @@
+[h1]DeI Imperial Legions[/h1]
+[b]This is an UNOFFICIAL submod of Divide et Impera.[/b] The DeI team didn't make, endorse or review it. Please report problems here, not to them.
+
+I felt DeI's Imperial units were too weak, and not different enough from one another. So I made them powerful and gave each one its own job. The design reflects my own taste and choices; it isn't a balance patch.
+
+[h2]The units[/h2]
+[list]
+[*][b]Cohors Legionaria[/b], the backbone: 240 men, two pila, a little better at everything
+[*][b]Cohors Evocata[/b], the shield wall: the highest melee defence of the six
+[*][b]Cohors Aquilae[/b], the anchor: 480 men and the highest morale
+[*][b]Custodes Praetorii[/b], the elite killers: the best attack and weapon damage, still only 200 men
+[*][b]Legionarii Clibanariorum[/b], the armoured wall: 60 armour, slow to kill, weak to armour-piercing
+[*][b]Evocata Germanica[/b], the armour breakers: four times the armour-piercing damage and the hardest charge
+[/list]
+
+Full stats, before and after: [url=https://vishwajeetv.github.io/dei-imperial-legions/]mod page[/url]
+
+[h2]Good to know[/h2]
+[list]
+[*]Requires Divide et Impera (all parts). Load this above DeI.
+[*]Only these six units change. Reforms, research, recruitment and costs stay as DeI has them.
+[*]An AI Rome that reaches the Imperial reforms gets the same units.
+[*]Submods that change the same six units will conflict.
+[/list]
+
+Source and build script: [url=https://github.com/vishwajeetv/dei-imperial-legions]GitHub[/url]
+
+All credit for the original units goes to the Divide et Impera team.
