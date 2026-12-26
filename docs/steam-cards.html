@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steam stat cards</title>
+<!-- 1920x1080 images for the Steam Workshop. #overview or #<unit id>; rendered by tools/steam_cards.py -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="system.css">
+<style>
+body{width:1920px;height:1080px;overflow:hidden}
+.card{display:grid;grid-template-columns:700px 1fr;height:1080px}
+.card>img{width:700px;height:1080px;object-fit:cover;object-position:50% 20%}
+.card>div{padding:50px 72px 0 68px}
+h1{font-size:68px;white-space:nowrap}
+.role{font-size:40px;margin:8px 0 20px}
+table{border-collapse:collapse;width:100%;font:600 40px/1 var(--ui);font-variant-numeric:tabular-nums;color:var(--bone)}
+th{font:600 30px/1 var(--ui);color:var(--steel);text-align:right;padding:0 0 12px}th.n{color:var(--signal)}
+td{height:72px;border-top:2px solid var(--iron-2);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}
+td.o{color:var(--steel)}td.n{font-size:54px}td.d{font-size:36px;color:var(--signal);width:170px}td.d.same{color:var(--steel)}
+.all{padding:52px 64px 0}.all h1{font-size:64px;margin-bottom:8px}.all p{font-size:30px;max-width:none;margin:0 0 24px}.all p b{color:var(--signal)}
+.all th{font-size:29px;line-height:1.05;vertical-align:bottom;text-align:center}.all td{height:128px;text-align:center;font-size:46px;line-height:1}
+.all td:first-child{text-align:left;font:700 31px/1.15 var(--display);white-space:nowrap}.all td:first-child small{display:block;font:600 27px/1.2 var(--ui);color:var(--signal);margin-top:4px}
+.all td small{display:block;font:400 26px/1.2 var(--body);color:var(--steel);margin-top:2px}.all td.k{color:var(--steel)}
+</style>
+</head>
+<body>
+<script src="units.js"></script>
+<script>
+{
+const u=units.find(x=>x[0]===location.hash.slice(1));
+if(u){
+  const [id,,name,role,,a,b]=u;
+  document.body.innerHTML=`<div class="card"><img src="art/${id}.jpg" alt=""><div><h1>${name}</h1><p class="role">${role}</p><table><tr><th></th><th>Plain DeI</th><th class="n">This submod</th><th></th></tr>${stats.map((s,i)=>{const d=b[i]-a[i];return `<tr><td>${s}</td><td class="o">${a[i]}</td><td class="n">${b[i]}</td><td class="d${d?'':' same'}">${d?(d>0?'+':'\u2212')+Math.abs(d):'same'}</td></tr>`}).join('')}</table></div></div>`;
+}else{
+  document.body.innerHTML=`<div class="all"><h1>Six Imperial units, old and new</h1><p>Large numbers are <b>this submod</b>. Small numbers are plain DeI. Grey means unchanged.</p><table><tr><th></th>${stats.map(s=>`<th>${s}</th>`).join('')}</tr>${units.map(([,,n,r,,a,b])=>`<tr><td>${n}<small>${r}</small></td>${b.map((v,i)=>v===a[i]?`<td class="k">${v}</td>`:`<td>${v}<small>was ${a[i]}</small></td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+}
+</script>
+</body>
+</html>

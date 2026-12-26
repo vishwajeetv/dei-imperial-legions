@@ -4,7 +4,8 @@ usage: python steam_publish.py STEAM_API64_DLL PACK [--note "change note"] [--te
 
 A new item is created Hidden; make it public yourself on its Workshop page. The item's id is saved in
 tools/steam_item_id.txt, and later runs update that item (pack, thumbnail) without touching its visibility,
-title or description, unless you add --text. --gallery adds the cover and unit portraits as screenshots (run it once).
+title or description, unless you add --text. --gallery only replaces the screenshots on an existing item: the cover, then
+the stat cards from docs/art/steam. Pictures you added on the Workshop page yourself are kept.
 """
 import argparse
 import ctypes as C
@@ -37,6 +38,12 @@ class Submitted(C.Structure):
 class Dependency(C.Structure):
     ID = 3412
     _fields_ = [('result', C.c_int32), ('item', C.c_uint64), ('child', C.c_uint64)]
+
+
+class Queried(C.Structure):
+    ID = 3401
+    _fields_ = [('query', C.c_uint64), ('result', C.c_int32), ('count', C.c_uint32), ('total', C.c_uint32),
+                ('cached', C.c_bool), ('cursor', C.c_char * 256)]
 
 
 class Strings(C.Structure):
@@ -107,6 +114,43 @@ class Steam:
         if not f(self.ugc, update, str(path).encode('utf-8'), 0):
             raise SystemExit(f'AddItemPreviewFile refused {path.name}')
 
+    def pictures(self, item):
+        """file names of the screenshots now on the item, in order"""
+        p, u32, u64 = C.c_void_p, C.c_uint32, C.c_uint64
+        ids = (u64 * 1)(item)
+        q = self.fn('SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest', u64, p, C.POINTER(u64), u32)(self.ugc, ids, 1)
+        self.fn('SteamAPI_ISteamUGC_SetReturnAdditionalPreviews', C.c_bool, p, u64, C.c_bool)(self.ugc, q, True)
+        done = self.wait(self.fn('SteamAPI_ISteamUGC_SendQueryUGCRequest', u64, p, u64)(self.ugc, q), Queried)
+        if done.count != 1:
+            raise SystemExit('Steam did not return the item')
+        get = self.fn('SteamAPI_ISteamUGC_GetQueryUGCAdditionalPreview', C.c_bool, p, u64, u32, u32, C.c_char_p, u32,
+                      C.c_char_p, u32, C.POINTER(C.c_int))
+        names = []
+        for i in range(self.fn('SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews', u32, p, u64, u32)(self.ugc, q, 0)):
+            url, name, kind = C.create_string_buffer(1024), C.create_string_buffer(1024), C.c_int()
+            if not get(self.ugc, q, 0, i, url, 1024, name, 1024, C.byref(kind)):
+                raise SystemExit(f'could not read screenshot {i}')
+            names.append(Path(name.value.decode('utf-8', 'replace')).name)
+        self.fn('SteamAPI_ISteamUGC_ReleaseQueryUGCRequest', C.c_bool, p, u64)(self.ugc, q)
+        return names
+
+    def replace_pictures(self, item, files, ours):
+        old = self.pictures(item)
+        print('screenshots before:', old)
+        drop = [i for i, n in enumerate(old) if n in ours]
+        if drop:
+            up = self.start(item)
+            remove = self.fn('SteamAPI_ISteamUGC_RemoveItemPreview', C.c_bool, C.c_void_p, C.c_uint64, C.c_uint32)
+            for i in reversed(drop):
+                if not remove(self.ugc, up, i):
+                    raise SystemExit(f'could not remove screenshot {i}')
+            self.submit(up, '')
+        up = self.start(item)
+        for f in files:
+            self.picture(up, f)
+        self.submit(up, '')
+        print('screenshots after:', self.pictures(item))
+
     def require(self, item, child):
         f = self.fn('SteamAPI_ISteamUGC_AddDependency', C.c_uint64, C.c_void_p, C.c_uint64, C.c_uint64)
         self.wait(f(self.ugc, item, child), Dependency)
@@ -132,30 +176,28 @@ def main():
             ID_FILE.write_text(str(made.item))
             print('created item', made.item)
         item = int(ID_FILE.read_text())
-        with tempfile.TemporaryDirectory() as tmp:
-            shutil.copy(a.pack, Path(tmp) / a.pack.name)
-            shutil.copy(thumb, Path(tmp) / (a.pack.stem + '.png'))
-            up = steam.start(item)
-            if new:
-                steam.put('SetItemVisibility', up, HIDDEN)
-                steam.tags(up)
-            if new or a.text:
-                steam.put('SetItemTitle', up, TITLE)
-                steam.put('SetItemDescription', up, (REPO / 'docs' / 'steam-description.txt').read_text('utf-8'))
-            steam.put('SetItemContent', up, tmp)
-            steam.put('SetItemPreview', up, thumb)
-            res = steam.submit(up, a.note)
-            print('uploaded pack and thumbnail; Workshop agreement still to accept:', res.legal)
+        if new or not a.gallery:
+            with tempfile.TemporaryDirectory() as tmp:
+                shutil.copy(a.pack, Path(tmp) / a.pack.name)
+                shutil.copy(thumb, Path(tmp) / (a.pack.stem + '.png'))
+                up = steam.start(item)
+                if new:
+                    steam.put('SetItemVisibility', up, HIDDEN)
+                    steam.tags(up)
+                if new or a.text:
+                    steam.put('SetItemTitle', up, TITLE)
+                    steam.put('SetItemDescription', up, (REPO / 'docs' / 'steam-description.txt').read_text('utf-8'))
+                steam.put('SetItemContent', up, tmp)
+                steam.put('SetItemPreview', up, thumb)
+                res = steam.submit(up, a.note)
+                print('uploaded pack and thumbnail; Workshop agreement still to accept:', res.legal)
         if new:
             for part in DEI_PARTS:
                 steam.require(item, part)
             print('required items set')
-        if a.gallery:
-            up = steam.start(item)
-            for n in ('cover', 'legionaria', 'evocata', 'aquilae', 'praetorii', 'clibanariorum', 'germanica'):
-                steam.picture(up, ART / f'{n}.jpg')
-            steam.submit(up, 'Screenshots')
-            print('gallery added')
+        if new or a.gallery:
+            files = [ART / 'cover.jpg', *sorted((ART / 'steam').glob('*.jpg'))]
+            steam.replace_pictures(item, files, {f.name for f in [*ART.glob('*.jpg'), *files]})
         print(f'https://steamcommunity.com/sharedfiles/filedetails/?id={item}')
     finally:
         steam.fn('SteamAPI_Shutdown', None)()

@@ -61,12 +61,13 @@ iron reinforcing bars over the skull, steel greaves, big scutum held in front. N
 mail (lorica hamata), gladius drawn, shield forward, cloak flying.""" + STYLE),
     'formation': ('21:9', '2K', """High wide view of a full Roman legion deployed in three ordered lines on a misty plain,
 cohorts as distinct blocks, eagle standard at the rear centre.""" + STYLE),
-    'logo': ('1:1', '1K', """Emblem for a historical strategy game mod about Imperial Roman legions. A single bold golden
-Roman legionary eagle (aquila), wings raised, gripping a thunderbolt, set on a curved crimson rectangular scutum shield
-seen from the front, with a simple iron rim. Embossed metal relief, strong clean silhouette that still reads at 64
-pixels, centred, filling most of the frame, plain very dark iron-grey background. No text, letters, numbers,
-watermark, or modern or 20th century symbols."""),
-}
+    'logo': ('1:1', '1K', """Emblem for a historical strategy game mod about the legions of Imperial Rome. A bold golden
+legionary eagle, wings raised, grips a thunderbolt on a curved rectangular scutum shield seen from the front. The shield is
+massively strong: a thick riveted steel rim, steel corner plates and overlapping steel bands across its top and bottom. Two
+enemy spears have shattered against it, broken points and splintered shafts bouncing off at the lower left and right. It is
+imperial: a golden laurel wreath of a Roman emperor frames the eagle on a deep purple-crimson field with gold edging. Embossed
+metal relief, historically grounded, no fantasy spikes, no glow or magic. Bold clean silhouette readable at 64 pixels, centred,
+plain very dark iron-grey background. No text, letters, numbers, watermark, or modern or 20th century symbols."""),}
 UNITS = ('legionaria', 'evocata', 'aquilae', 'praetorii', 'clibanariorum', 'germanica')
 
 

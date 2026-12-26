@@ -83,16 +83,9 @@
 
 <footer class="notice"><p>Design by <a href="https://github.com/vishwajeetv">vishwajeetv</a>. Built on <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=362473569">Divide et Impera</a>: all credit for the original units goes to the DeI team. Total War: Rome II is by Creative Assembly and SEGA. Fan-made and free. <a href="docs/design-system.html">Design system</a>.</p></footer>
 
+<script src="docs/units.js"></script>
 <script>
 {
-const stats=['Men','Armour','Melee attack','Melee defence','Damage','AP damage','Charge','Morale','Bonus health','Pila per man'];
-const units=[
-['legionaria',[9,0,4],'Cohors Legionaria','The backbone','The standard cohort you fill the line with. It carries two pila instead of one, so it softens a charge twice before the swords come out, and it is a little better at everything.',[200,41,11,7,26,4,18,49,0,1],[240,46,13,10,30,6,20,54,10,2]],
-['evocata',[3,1,7],'Cohors Evocata','The shield wall','Veterans who refuse to move. They have the highest melee defence of the six, and gain no attack at all. Put them where the enemy will push hardest, and let someone else do the killing.',[200,41,13,9,26,4,20,52,0,1],[240,50,13,15,28,6,18,62,15,1]],
-['aquilae',[0,7,1],'Cohors Aquilae','The anchor','The First Cohort, carrying the eagle. It is twice the size of the others, with the highest morale. The army rallies around it, and it should be the last to break.',[400,41,13,8,28,4,20,60,5,1],[480,50,14,12,30,6,20,75,15,1]],
-['praetorii',[2,4,5],'Custodes Praetorii','The elite killers','They have the best attack and highest weapon damage of the six, but stay at 200 men while others grow. Few and lethal: hold them back, then send them in where the battle is decided.',[200,41,13,8,28,4,20,52,0,1],[200,50,19,12,36,10,28,68,20,1]],
-['clibanariorum',[1,3,8],'Legionarii Clibanariorum','The armoured wall','The heaviest armour in the legion, with segmented plate and arm guards. They shrug off arrows and ordinary blades but kill slowly. Armour-piercing weapons are their weakness.',[200,46,11,7,26,4,18,52,0,1],[200,60,11,10,28,6,16,60,15,1]],
-['germanica',[5,6,2],'Evocata Germanica','The armour breakers','Veterans of the German wars. They have four times their old armour-piercing damage and the hardest charge of the six, with the lightest armour and lowest defence. Aim them at heavy infantry, and never leave them holding the line.',[200,38,12,8,28,4,22,52,0,1],[240,43,16,8,26,16,34,58,20,1]]];
 const max=stats.map((_,i)=>Math.max(...units.flatMap(u=>[u[5][i],u[6][i]])));
 document.getElementById('units').innerHTML=units.map(([id,,n,r])=>`<a href="#${id}"><span data-shield="${id}"></span><span>${n}<small>${r}</small></span></a>`).join('');
 document.getElementById('chapters').innerHTML=units.map(([id,top,n,r,t,a,b])=>`<article class="unit" id="${id}"><div class="plate" data-shield="${id}"><img src="docs/art/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="say"><h3>${n}</h3><p class="role">${r}</p><p>${t}</p><div class="figures">${top.map(i=>`<div><b>${b[i]}</b>${stats[i]}<small>was ${a[i]}</small></div>`).join('')}</div>${stats.map((s,i)=>top.includes(i)?'':`<div class="stat"><span>${s}</span><div><i style="width:${a[i]/max[i]*100}%"></i><i style="width:${b[i]/max[i]*100}%"></i></div><span>${a[i]===b[i]?`<b>${b[i]}</b>`:`${a[i]} to <b>${b[i]}</b>`}</span></div>`).join('')}</div></article>`).join('');
