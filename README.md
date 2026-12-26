@@ -9,6 +9,7 @@
 > [here](https://github.com/vishwajeetv/dei-imperial-legions/issues), not to them.
 
 **[See the units and their roles](https://vishwajeetv.github.io/dei-imperial-legions/)** ·
+**[Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3863766670)** ·
 **[Download](https://github.com/vishwajeetv/dei-imperial-legions/releases)**
 
 I felt DeI's Imperial units were too weak, and not different enough from one another. So I made them powerful and gave
@@ -35,8 +36,8 @@ belong to the units, so an AI Rome that reaches the Imperial reforms gets them t
 ## Install
 
 1. Subscribe to [Divide et Impera](https://steamcommunity.com/sharedfiles/filedetails/?id=362473569) and check that it runs.
-2. Download the zip from [Releases](https://github.com/vishwajeetv/dei-imperial-legions/releases) and put
-   `!!!_imperial_legions.pack` in `Total War Rome II\data`.
+2. [Subscribe to this submod](https://steamcommunity.com/sharedfiles/filedetails/?id=3863766670) on the Steam Workshop. Or download the zip from
+   [Releases](https://github.com/vishwajeetv/dei-imperial-legions/releases) and put `!!!_imperial_legions.pack` in `Total War Rome II\data`.
 3. Tick it in the mod manager, above every DeI part in the load order.
 
 To remove it, untick it or delete the pack. In multiplayer, everyone needs the same mods.
