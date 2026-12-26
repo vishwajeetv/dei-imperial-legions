@@ -43,9 +43,12 @@ code{font-size:.9em;color:var(--bone);overflow-wrap:anywhere}
 .bar-top{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid var(--iron-2);display:flex;align-items:center;gap:8px 28px;padding:0 var(--gutter);min-height:60px;font:600 18px/1 var(--ui)}
 .bar-top a{text-decoration:none;padding:14px 0}.bar-top .brand{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 17px/1 var(--display)}
 .brand svg{width:22px;height:34px}.brand img{width:27px;height:44px}
-@media(max-width:640px){.bar-top .opt{display:none}}
+@media(max-width:640px){.bar-top .opt{display:none}.bar-top .brand{font-size:15px}}
 
-/* buttons */
+/* buttons: one .big per view, always the Steam link */
+.btn.big{min-height:66px;padding:0 40px;font-size:27px}
+.more{align-self:center;padding:12px 6px;font:600 21px/1 var(--ui)}
+.bar-top .sub{background:var(--crimson);padding:12px 18px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}.bar-top .sub:hover{background:var(--signal);color:var(--night)}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;background:var(--bone);color:var(--night);font:600 21px/1 var(--ui);text-decoration:none;clip-path:var(--cut)}
 .btn:hover{background:var(--signal);color:var(--night)}
 .btn.ghost{background:var(--crimson);color:var(--bone)}.btn.ghost:hover{background:var(--signal);color:var(--night)}
