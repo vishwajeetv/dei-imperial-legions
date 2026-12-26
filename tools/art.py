@@ -61,14 +61,14 @@ iron reinforcing bars over the skull, steel greaves, big scutum held in front. N
 mail (lorica hamata), gladius drawn, shield forward, cloak flying.""" + STYLE),
     'formation': ('21:9', '2K', """High wide view of a full Roman legion deployed in three ordered lines on a misty plain,
 cohorts as distinct blocks, eagle standard at the rear centre.""" + STYLE),
-    'logo': ('1:1', '1K', """Emblem for a historical strategy game mod about the legions of Imperial Rome. A bold golden
-legionary eagle, wings raised, grips a thunderbolt on a curved rectangular scutum shield seen from the front. The shield is
-massively strong: a thick riveted steel rim, steel corner plates and overlapping steel bands across its top and bottom. It is
-pristine and carries exactly six identical golden phalerae (Roman military medals with a laurel ring), one for each unit of the
-mod: three across the top of the frame, three across the bottom. It is
-imperial: a golden laurel wreath of a Roman emperor frames the eagle on a deep purple-crimson field with gold edging. Embossed
-metal relief, historically grounded, no fantasy spikes, no glow or magic. Bold clean silhouette readable at 64 pixels, centred,
-plain very dark iron-grey background. No text, letters, numbers, watermark, or modern or 20th century symbols."""),}
+    'logo': ('1:1', '1K', """Emblem for a serious historical strategy game mod about the legions of Imperial Rome at the height of
+their power: disciplined, overwhelming strength, monumental and austere. A massive curved crimson scutum with a thick riveted
+steel rim carries one large golden eagle, wings fully spread, inside a golden laurel wreath. Two whole gladii cross in an X
+behind the shield, hidden by it except at the ends: ivory and brass hilts beyond the upper corners, steel points beyond the
+lower corners, well away from the eagle. Embossed metal relief, lit from the upper left, strong symmetrical silhouette readable
+at 64 pixels, centred, plain very dark iron-grey background. No coins, arrows, broken weapons, glow, text, letters, numbers,
+watermark, or modern or 20th century symbols."""),
+}
 UNITS = ('legionaria', 'evocata', 'aquilae', 'praetorii', 'clibanariorum', 'germanica')
 
 
