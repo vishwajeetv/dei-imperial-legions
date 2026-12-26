@@ -46,7 +46,8 @@ python tools/build.py "C:\Program Files (x86)\Steam\steamapps\workshop\content\2
 ```
 
 The numbers are in the `DESIGN` table at the top of [`tools/build.py`](tools/build.py). The last build used the DeI
-files dated 5 September 2026. [`tools/art.py`](tools/art.py) paints the cover and logo with Google's Nano Banana Pro.
+files dated 5 September 2026. [`tools/art.py`](tools/art.py) paints the cover and logo with Google's Nano Banana Pro
+(it needs a `GEMINI_API_KEY`). The page follows its own small [design system](https://vishwajeetv.github.io/dei-imperial-legions/docs/design-system.html).
 
 ## Credits
 

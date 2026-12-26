@@ -6,53 +6,46 @@
 <title>DeI Imperial Legions</title>
 <meta name="description" content="An unofficial Divide et Impera submod for Total War: Rome II that makes the six Imperial legion units stronger and gives each one its own job.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f3f1,#17181a);--ink:light-dark(#1d1c1c,#eceae6);--soft:light-dark(#5a5654,#b3aea8);--red:#8f1620;--mark:light-dark(#a51a26,#e8606a);--old:light-dark(#8b8784,#8d8984);--track:light-dark(#dddad6,#2c2e31);--steel:light-dark(#e3e2e0,#202225)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:16px}h3{font-size:23px}
-p{margin:0 0 14px;max-width:66ch}a{color:inherit}code{overflow-wrap:anywhere;font-size:.92em}
-.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-header{background:linear-gradient(90deg,#1b0709e0,#1b070999 45%,#1b070900 80%),url(docs/cover.jpg) center/cover,linear-gradient(120deg,#5d0d15,#8f1620 55%,#55595f);color:#fff;min-height:min(78vh,680px);display:flex;align-items:flex-end}
-header .in{width:100%}header p{font-size:20px;max-width:44ch;margin:16px 0 22px}
-.links{display:flex;flex-wrap:wrap;gap:12px}.links a{min-height:44px;padding:9px 20px;border:1px solid #fff;text-decoration:none;font-weight:600}
-.links a:first-child{background:#fff;color:#5d0d15}a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
-.note{background:var(--red);color:#fff;padding-block:20px}.note p{margin:0;max-width:none}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 56px}
-.same{list-style:none;margin:0;padding:0}.same li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--track)}.same b{font-variant-numeric:tabular-nums;white-space:nowrap}
-#units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:48px 56px;margin-top:32px}
-.role{color:var(--mark);font-weight:600;margin:4px 0 8px;font-size:19px}
-.bar{display:grid;grid-template-columns:7.2em 1fr 5.6em;gap:10px;align-items:center;font-size:15px;line-height:1.7}
-.bar i{display:block;height:5px;background:var(--old)}.bar i+i{background:var(--mark);margin-top:2px}.bar div{background:var(--track)}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}.bar b{color:var(--ink)}
-.key{font-size:15px;color:var(--soft)}.key b{color:var(--mark)}
-.steel{background:var(--steel)}
-.line{display:grid;gap:10px;margin-top:24px}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.row div{background:var(--red);color:#fff;padding:12px 8px;text-align:center;line-height:1.3;overflow-wrap:break-word}.row small{display:block;font-size:14px;margin-top:3px}
-@media(max-width:600px){.row div{font-size:14px}.row small{font-size:13px}}.row .res{background:#4b4f55}
-ol{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:6px}.same li{margin:0}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="docs/system.css">
 </head>
 <body>
-<header class="band"><div class="in">
-  <h1>DeI Imperial Legions</h1>
-  <p>Rome's six Imperial legion units, made stronger and given one clear job each. A submod for Divide et Impera, for Total War: Rome II.</p>
-  <div class="links"><a href="https://github.com/vishwajeetv/dei-imperial-legions/releases">Download</a><a href="#install">How to install</a></div>
-</div></header>
+<nav class="bar-top"><a class="brand" href="#top"><span data-shield="aquilae"></span>Imperial Legions</a><a class="opt" href="#units">Units</a><a class="opt" href="#formation">Formation</a><a href="#install">Install</a><a class="opt" href="https://github.com/vishwajeetv/dei-imperial-legions">GitHub</a></nav>
 
-<section class="band note"><div class="in"><p><strong>Unofficial.</strong> This is a submod of Divide et Impera (DeI), but not an official one. The DeI team didn't make, endorse or review it, so please <a href="https://github.com/vishwajeetv/dei-imperial-legions/issues">report problems here</a>, not to them.</p></div></section>
+<header class="hero" id="top">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c4303d"/><stop offset=".45" stop-color="#94192a"/><stop offset="1" stop-color="#4d0c15"/></linearGradient>
+      <symbol id="s" viewBox="0 0 100 160"><path d="M4 8Q50-2 96 8V152Q50 162 4 152Z" fill="url(#g)" stroke="#d2a95f" stroke-width="3"/><path d="M50 22v32M50 106v32M16 34q22 4 26 30M84 34q-22 4-26 30M16 126q22-4 26-30M84 126q-22-4-26-30" fill="none" stroke="#d2a95f" stroke-width="3.500"/><circle cx="50" cy="80" r="15" fill="#aeb2b7"/><path d="M50 65a15 15 0 0 1 0 30 22 22 0 0 0 0-30" fill="#666b71"/></symbol>
+      <pattern id="p" width="190" height="310" patternUnits="userSpaceOnUse"><use href="#s" width="190" height="304"/></pattern>
+      <pattern id="h" width="190" height="130" patternUnits="userSpaceOnUse"><path d="M58 130V74q0-46 37-46t37 46v56z" fill="#8b9096"/><path d="M95 28q37 0 37 46v56h-26z" fill="#54585e"/><path d="M50 76q45-16 90 0v11q-45-15-90 0z" fill="#d2a95f"/><path d="M70 92h50v38H70z" fill="#1a1213"/></pattern>
+    </defs>
+    <g stroke="#2a1b1c" stroke-width="7" opacity=".75"><path d="M180 420V40M520 420V90M860 420V20M1190 420V80M1460 420V40"/></g>
+    <g fill="#2a1b1c" opacity=".75"><path d="M130 60h100v90l-50 20-50-20zM810 40h100v90l-50 20-50-20zM1410 60h100v90l-50 20-50-20z"/><path d="m520 60 60-34-20 54-40 18-40-18-20-54zM1190 50l60-34-20 54-40 18-40-18-20-54z"/></g>
+    <g transform="translate(-60 215)" opacity=".5"><rect y="2" width="1800" height="126" fill="url(#h)"/></g><rect y="215" width="1600" height="140" fill="#3a2325" opacity=".5"/>
+    <g transform="translate(-155 262)"><rect width="1900" height="130" fill="url(#h)"/></g>
+    <g transform="translate(-155 370)"><rect width="1900" height="310" fill="url(#p)"/></g>
+    <g transform="translate(-60 610)"><rect width="1900" height="310" fill="url(#p)"/></g>
+  </svg>
+  <img src="docs/art/cover.jpg" alt="" onerror="this.remove()">
+  <div class="in">
+    <h1>Imperial Legions</h1>
+    <p>Rome's six Imperial legion units, made stronger and given one clear job each. An unofficial submod for Divide et Impera, for Total War: Rome II.</p>
+    <div class="btns"><a class="btn" href="https://github.com/vishwajeetv/dei-imperial-legions/releases">Download</a><a class="btn ghost" href="#units">Meet the units</a></div>
+  </div>
+</header>
 
-<section class="band"><div class="in two">
+<section class="notice"><p><strong>Unofficial.</strong> This is a submod of Divide et Impera (DeI), but not an official one. The DeI team didn't make, endorse or review it, so please <a href="https://github.com/vishwajeetv/dei-imperial-legions/issues">report problems here</a>, not to them.</p></section>
+
+<section class="bay"><div class="in two">
   <div>
     <h2>Why I built it</h2>
     <p>I felt DeI's Imperial units were too weak, and not different enough from one another. You work through the reforms to reach the Imperial army, and then most of its cohorts fight the same way.</p>
     <p>So I made them powerful, and gave each one a reason to be in the army. The numbers reflect my own taste and choices. They aren't a historical argument or a balance patch: Imperial Rome is meant to feel dominant here.</p>
   </div>
   <div>
-    <h3>The six units in plain DeI</h3>
-    <ul class="same" style="margin-top:14px">
+    <h2>The six in plain DeI</h2>
+    <ul class="spec">
       <li>Armour-piercing damage <b>4 on all six</b></li>
       <li>Armour <b>41 on four of six</b></li>
       <li>Melee attack <b>11 to 13</b></li>
@@ -63,23 +56,21 @@ ol{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:6px}.same li{margin:0}
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="in">
-  <h2>The six units and their roles</h2>
-  <p class="key">Grey is plain DeI, <b>red is this submod</b>. Bars share one scale per stat, so you can compare units with each other. Armour and defence exclude the shield, which is unchanged.</p>
-  <div id="units"></div>
-</div></section>
+<nav class="roster" id="units" aria-label="The six units"></nav>
+<section class="bay" style="padding-bottom:40px"><div class="in"><h2>Six units, six roles</h2><p>The large figures are what defines each unit now. In the bars, steel is plain DeI and red is this submod. Every stat keeps one scale across all six units. Armour and defence exclude the shield, which is unchanged.</p></div></section>
+<main id="chapters"></main>
 
-<section class="band steel"><div class="in">
+<section class="bay field" id="formation"><img src="docs/art/formation.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="in">
   <h2>How they fit together</h2>
   <p>One way to use the roles in a battle line. The enemy is at the top.</p>
-  <div class="line">
-    <div class="row"><div>Evocata Germanica<small>Flank: break armoured targets</small></div><div>Cohors Evocata<small>Centre: hold and absorb</small></div><div>Evocata Germanica<small>Flank: break armoured targets</small></div></div>
-    <div class="row"><div>Cohors Legionaria<small>Pila, then fight</small></div><div>Legionarii Clibanariorum<small>Plug the worst spot</small></div><div>Cohors Legionaria<small>Pila, then fight</small></div></div>
-    <div class="row"><div class="res" style="grid-column:span 2">Cohors Aquilae<small>Anchor: the last unit to run</small></div><div class="res">Custodes Praetorii<small>Reserve: commit to win</small></div></div>
+  <div class="ranks">
+    <div>Evocata Germanica<small>Flank: break armoured targets</small></div><div>Cohors Evocata<small>Centre: hold and absorb</small></div><div>Evocata Germanica<small>Flank: break armoured targets</small></div>
+    <div>Cohors Legionaria<small>Pila, then fight</small></div><div>Legionarii Clibanariorum<small>Plug the worst spot</small></div><div>Cohors Legionaria<small>Pila, then fight</small></div>
+    <div class="rear">Cohors Aquilae<small>Anchor: the last unit to run</small></div><div class="rear">Custodes Praetorii<small>Reserve: commit to win</small></div>
   </div>
 </div></section>
 
-<section class="band" id="install"><div class="in two">
+<section class="bay" id="install"><div class="in two">
   <div>
     <h2>Install</h2>
     <ol>
@@ -89,6 +80,7 @@ ol{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:6px}.same li{margin:0}
       <li>Tick it in the mod manager, above every DeI part in the load order.</li>
     </ol>
     <p>To remove it, untick it or delete the pack. In multiplayer, everyone needs the same mods.</p>
+    <a class="btn" href="https://github.com/vishwajeetv/dei-imperial-legions/releases">Download</a>
   </div>
   <div>
     <h2>What it leaves alone</h2>
@@ -98,21 +90,24 @@ ol{padding-left:1.3em;margin:0 0 14px}li{margin-bottom:6px}.same li{margin:0}
   </div>
 </div></section>
 
-<footer class="band note"><div class="in"><p>Design by <a href="https://github.com/vishwajeetv">vishwajeetv</a>. Built on <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=362473569">Divide et Impera</a>: all credit for the original units goes to the DeI team. Total War: Rome II is by Creative Assembly and SEGA. Fan-made and free.</p></div></footer>
+<footer class="notice"><p>Design by <a href="https://github.com/vishwajeetv">vishwajeetv</a>. Built on <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=362473569">Divide et Impera</a>: all credit for the original units goes to the DeI team. Total War: Rome II is by Creative Assembly and SEGA. Fan-made and free. <a href="docs/design-system.html">Design system</a>.</p></footer>
 
 <script>
 {
 const stats=['Men','Armour','Melee attack','Melee defence','Damage','AP damage','Charge','Morale','Bonus health','Pila per man'];
 const units=[
-['Cohors Legionaria','The backbone','The standard cohort you fill the line with. It carries two pila instead of one, so it softens a charge twice before the swords come out, and it is a little better at everything.',[200,41,11,7,26,4,18,49,0,1],[240,46,13,10,30,6,20,54,10,2]],
-['Cohors Evocata','The shield wall','Veterans who refuse to move. They have the highest melee defence of the six, and gain no attack at all. Put them where the enemy will push hardest, and let someone else do the killing.',[200,41,13,9,26,4,20,52,0,1],[240,50,13,15,28,6,18,62,15,1]],
-['Cohors Aquilae','The anchor','The First Cohort, carrying the eagle. It is twice the size of the others, with the highest morale. The army rallies around it, and it should be the last to break.',[400,41,13,8,28,4,20,60,5,1],[480,50,14,12,30,6,20,75,15,1]],
-['Custodes Praetorii','The elite killers','They have the best attack and highest weapon damage of the six, but stay at 200 men while others grow. Few and lethal: hold them back, then send them in where the battle is decided.',[200,41,13,8,28,4,20,52,0,1],[200,50,19,12,36,10,28,68,20,1]],
-['Legionarii Clibanariorum','The armoured wall','The heaviest armour in the legion, with segmented plate and arm guards. They shrug off arrows and ordinary blades but kill slowly. Armour-piercing weapons are their weakness.',[200,46,11,7,26,4,18,52,0,1],[200,60,11,10,28,6,16,60,15,1]],
-['Evocata Germanica','The armour breakers','Veterans of the German wars. They have four times their old armour-piercing damage and the hardest charge of the six, with the lightest armour and lowest defence. Aim them at heavy infantry, and never leave them holding the line.',[200,38,12,8,28,4,22,52,0,1],[240,43,16,8,26,16,34,58,20,1]]];
-const max=stats.map((_,i)=>Math.max(...units.flatMap(u=>[u[3][i],u[4][i]])));
-document.getElementById('units').innerHTML=units.map(([n,r,t,a,b])=>`<article><h3>${n}</h3><p class="role">${r}</p><p>${t}</p>${stats.map((s,i)=>`<div class="bar"><span>${s}</span><div><i style="width:${a[i]/max[i]*100}%"></i><i style="width:${b[i]/max[i]*100}%"></i></div><span>${a[i]===b[i]?`<b>${b[i]}</b>`:`${a[i]} to <b>${b[i]}</b>`}</span></div>`).join('')}</article>`).join('');
+['legionaria',[9,0,4],'Cohors Legionaria','The backbone','The standard cohort you fill the line with. It carries two pila instead of one, so it softens a charge twice before the swords come out, and it is a little better at everything.',[200,41,11,7,26,4,18,49,0,1],[240,46,13,10,30,6,20,54,10,2]],
+['evocata',[3,1,7],'Cohors Evocata','The shield wall','Veterans who refuse to move. They have the highest melee defence of the six, and gain no attack at all. Put them where the enemy will push hardest, and let someone else do the killing.',[200,41,13,9,26,4,20,52,0,1],[240,50,13,15,28,6,18,62,15,1]],
+['aquilae',[0,7,1],'Cohors Aquilae','The anchor','The First Cohort, carrying the eagle. It is twice the size of the others, with the highest morale. The army rallies around it, and it should be the last to break.',[400,41,13,8,28,4,20,60,5,1],[480,50,14,12,30,6,20,75,15,1]],
+['praetorii',[2,4,5],'Custodes Praetorii','The elite killers','They have the best attack and highest weapon damage of the six, but stay at 200 men while others grow. Few and lethal: hold them back, then send them in where the battle is decided.',[200,41,13,8,28,4,20,52,0,1],[200,50,19,12,36,10,28,68,20,1]],
+['clibanariorum',[1,3,8],'Legionarii Clibanariorum','The armoured wall','The heaviest armour in the legion, with segmented plate and arm guards. They shrug off arrows and ordinary blades but kill slowly. Armour-piercing weapons are their weakness.',[200,46,11,7,26,4,18,52,0,1],[200,60,11,10,28,6,16,60,15,1]],
+['germanica',[5,6,2],'Evocata Germanica','The armour breakers','Veterans of the German wars. They have four times their old armour-piercing damage and the hardest charge of the six, with the lightest armour and lowest defence. Aim them at heavy infantry, and never leave them holding the line.',[200,38,12,8,28,4,22,52,0,1],[240,43,16,8,26,16,34,58,20,1]]];
+const max=stats.map((_,i)=>Math.max(...units.flatMap(u=>[u[5][i],u[6][i]])));
+document.getElementById('units').innerHTML=units.map(([id,,n,r])=>`<a href="#${id}"><span data-shield="${id}"></span><span>${n}<small>${r}</small></span></a>`).join('');
+document.getElementById('chapters').innerHTML=units.map(([id,top,n,r,t,a,b])=>`<article class="unit" id="${id}"><div class="plate" data-shield="${id}"><img src="docs/art/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="say"><h3>${n}</h3><p class="role">${r}</p><p>${t}</p><div class="figures">${top.map(i=>`<div><b>${b[i]}</b>${stats[i]}<small>was ${a[i]}</small></div>`).join('')}</div>${stats.map((s,i)=>top.includes(i)?'':`<div class="stat"><span>${s}</span><div><i style="width:${a[i]/max[i]*100}%"></i><i style="width:${b[i]/max[i]*100}%"></i></div><span>${a[i]===b[i]?`<b>${b[i]}</b>`:`${a[i]} to <b>${b[i]}</b>`}</span></div>`).join('')}</div></article>`).join('');
 }
 </script>
+<script src="docs/insignia.js"></script>
+<script>if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})</script>
 </body>
 </html>

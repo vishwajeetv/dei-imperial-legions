@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Imperial Legions design system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;600&family=Cinzel:wght@700&display=swap">
+<link rel="stylesheet" href="system.css">
+<style>
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sw div{padding:90px 16px 16px;font:600 19px/1.25 var(--ui)}.sw small{display:block;font:400 15px/1.4 var(--body)}
+.shape{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}.shape svg{width:110px;height:176px}.shape span{font:600 18px/1.2 var(--ui);color:var(--bone);display:grid;gap:12px;width:130px}
+h3{font-size:26px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<nav class="bar-top"><a class="brand" href="../index.html"><span data-shield="aquilae"></span>Imperial Legions</a><a href="../index.html">Back to the mod</a></nav>
+<section class="bay"><div class="in"><h1 style="font-size:var(--t-unit)">Design system</h1><p style="margin-top:20px">Heavy, disciplined, lit from the left. Every screen should feel like standing in front of a legion: big fields of crimson and iron, few elements, and numbers you can read across a room.</p></div></section>
+
+<section class="sw">
+  <div style="background:var(--night);color:var(--bone)">Night<small>#120d0e, page ground</small></div>
+  <div style="background:var(--iron);color:var(--bone)">Iron<small>#1d1a1c, raised ground</small></div>
+  <div style="background:var(--crimson);color:var(--bone)">Crimson<small>#8e1624, large fields</small></div>
+  <div style="background:var(--signal);color:var(--night)">Signal<small>#ff5a4f, what changed</small></div>
+  <div style="background:var(--bone);color:var(--night)">Bone<small>#f2ece4, headings, figures</small></div>
+  <div style="background:var(--steel);color:var(--night)">Steel<small>#9aa0a6, plain DeI values</small></div>
+  <div style="background:var(--brass);color:var(--night)">Brass<small>#d2a95f, insignia only</small></div>
+</section>
+
+<section class="bay"><div class="in two">
+  <div><h2>Type</h2>
+    <h3 style="font-size:var(--t-unit)">Cinzel</h3><p>Titles and unit names. Its capitals come from Roman inscriptions.</p>
+    <p style="font:600 34px/1.1 var(--ui);color:var(--bone);margin-bottom:6px">Barlow Condensed 240</p><p>Figures, roles, navigation and buttons.</p>
+    <p style="font-size:22px;color:var(--bone);margin-bottom:6px">Barlow</p><p>Everything you read as a sentence, at 18px.</p></div>
+  <div><h2>Rules</h2>
+    <ul class="spec"><li>Signal red <b>Only for changes</b></li><li>Steel grey <b>Always plain DeI</b></li><li>Light <b>From the left</b></li><li>Spacing <b>Steps of 8px</b></li><li>Plates and buttons <b>Two cut corners</b></li><li>Theme <b>Dark only</b></li></ul></div>
+</div></section>
+
+<section class="bay" style="background:var(--iron)"><div class="in"><h2>Insignia</h2><p>One shield, six signs. Each sign shows what the unit is for, and has to read at 58px wide.</p>
+  <div class="shape">
+    <span data-shield="legionaria">Backbone</span><span data-shield="evocata">Shield wall</span><span data-shield="aquilae">Anchor</span><span data-shield="praetorii">Elite killers</span><span data-shield="clibanariorum">Armoured wall</span><span data-shield="germanica">Armour breakers</span>
+  </div></div></section>
+
+<section class="bay"><div class="in two">
+  <div><h2>Components</h2>
+    <div class="btns" style="margin-bottom:32px"><a class="btn" href="../index.html">Primary</a><a class="btn ghost" href="../index.html">Secondary</a></div>
+    <div class="figures"><div><b>480</b>Men<small>was 400</small></div><div><b>75</b>Morale<small>was 60</small></div></div>
+    <div class="stat"><span>Armour</span><div><i style="width:68%"></i><i style="width:83%"></i></div><span>41 to <b>50</b></span></div>
+    <p style="margin-top:16px">Large figures carry a unit's three defining stats. Bars carry the rest, one scale per stat across all six units.</p></div>
+  <div><h2>Art direction</h2><p>Painterly and historical. Low sun from the left, cold mist, crimson, iron and brass. First-century equipment, no fantasy armour, no blood, no lettering in the picture.</p><p>Portraits are 3:4 with the face in the upper third. The cover keeps its left third dark for the title. Where a painting is missing, the drawn insignia stands in for it.</p></div>
+</div></section>
+<footer class="notice"><p>Tokens and components live in <a href="system.css">system.css</a>, insignia in <a href="insignia.js">insignia.js</a>. An unofficial, fan-made project.</p></footer>
+<script src="insignia.js"></script>
+</body>
+</html>
