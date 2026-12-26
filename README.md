@@ -1,4 +1,4 @@
-# DeI Imperial Legions
+# DeI Imperial Roman Legions
 
 ![The six Imperial legion units standing together in ancient Rome](docs/art/cover.jpg)
 

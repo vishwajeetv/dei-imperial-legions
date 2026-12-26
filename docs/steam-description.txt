@@ -1,4 +1,4 @@
-[h1]DeI Imperial Legions[/h1]
+[h1]DeI Imperial Roman Legions[/h1]
 [b]This is an UNOFFICIAL submod of Divide et Impera.[/b] The DeI team didn't make, endorse or review it. Please report problems here, not to them.
 
 I felt DeI's Imperial units were too weak, and not different enough from one another. So I made them powerful and gave each one its own job. The design reflects my own taste and choices; it isn't a balance patch.
