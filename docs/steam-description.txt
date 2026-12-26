@@ -5,12 +5,12 @@ I felt DeI's Imperial units were too weak, and not different enough from one ano
 
 [h2]The units[/h2]
 [list]
-[*][b]Cohors Legionaria[/b], the backbone: 240 men, two pila, a little better at everything
-[*][b]Cohors Evocata[/b], the shield wall: the highest melee defence of the six
-[*][b]Cohors Aquilae[/b], the anchor: 480 men and the highest morale
-[*][b]Custodes Praetorii[/b], the elite killers: the best attack and weapon damage, still only 200 men
-[*][b]Legionarii Clibanariorum[/b], the armoured wall: 60 armour, slow to kill, weak to armour-piercing
-[*][b]Evocata Germanica[/b], the armour breakers: four times the armour-piercing damage and the hardest charge
+[*][b]Cohors Legionaria[/b], the main line: 240 men and two pila
+[*][b]Cohors Evocata[/b], the shield wall: the highest melee defence of the six, but slow to kill (DeI allows 5 per army)
+[*][b]Cohors Aquilae[/b], the core: 480 men and the highest morale (1 per army)
+[*][b]Custodes Praetorii[/b], the elite killers: the best attack, damage and health (2 per army)
+[*][b]Legionarii Clibanariorum[/b], the armoured wall: 54 armour, slow to kill, weak to armour-piercing
+[*][b]Evocata Germanica[/b], the armour breakers: the highest armour-piercing damage and the hardest charge, but light armour (5 per army)
 [/list]
 
 Full stats, before and after: [url=https://vishwajeetv.github.io/dei-imperial-legions/]mod page[/url]

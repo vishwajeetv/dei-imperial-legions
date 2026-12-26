@@ -19,14 +19,16 @@ each one its own job. The design reflects my own taste and choices; it isn't a b
 
 Each cell is plain DeI → this submod. Armour and defence exclude the shield, which is unchanged.
 
-| Unit | Role | Men | Armour | Attack | Defence | Damage | AP | Charge | Morale | Bonus HP | Pila |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cohors Legionaria | Backbone | 200 → 240 | 41 → 46 | 11 → 13 | 7 → 10 | 26 → 30 | 4 → 6 | 18 → 20 | 49 → 54 | 0 → 10 | 1 → 2 |
-| Cohors Evocata | Shield wall | 200 → 240 | 41 → 50 | 13 | 9 → 15 | 26 → 28 | 4 → 6 | 20 → 18 | 52 → 62 | 0 → 15 | 1 |
-| Cohors Aquilae | Anchor | 400 → 480 | 41 → 50 | 13 → 14 | 8 → 12 | 28 → 30 | 4 → 6 | 20 | 60 → 75 | 5 → 15 | 1 |
-| Custodes Praetorii | Elite killers | 200 | 41 → 50 | 13 → 19 | 8 → 12 | 28 → 36 | 4 → 10 | 20 → 28 | 52 → 68 | 0 → 20 | 1 |
-| Legionarii Clibanariorum | Armoured wall | 200 | 46 → 60 | 11 | 7 → 10 | 26 → 28 | 4 → 6 | 18 → 16 | 52 → 60 | 0 → 15 | 1 |
-| Evocata Germanica | Armour breakers | 200 → 240 | 38 → 43 | 12 → 16 | 8 | 28 → 26 | 4 → 16 | 22 → 34 | 52 → 58 | 0 → 20 | 1 |
+| Unit | Role | Max per army | Men | Armour | Attack | Defence | Damage | AP | Charge | Morale | Health per man | Pila |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cohors Legionaria | Main line | No limit | 200 → 240 | 41 → 42 | 11 → 12 | 7 → 8 | 26 | 4 | 18 | 49 → 50 | 70 | 1 → 2 |
+| Cohors Evocata | Shield wall | 5 | 200 → 240 | 41 → 44 | 13 → 10 | 9 → 16 | 26 | 4 | 20 → 14 | 52 → 56 | 70 | 1 |
+| Cohors Aquilae | Core | 1 | 400 → 480 | 41 → 44 | 13 → 14 | 8 → 10 | 28 | 4 | 20 → 16 | 60 → 62 | 75 → 80 | 1 |
+| Custodes Praetorii | Elite killers | 2 | 200 | 41 → 48 | 13 → 20 | 8 → 14 | 28 → 34 | 4 → 10 | 20 → 28 | 52 → 58 | 70 → 90 | 1 |
+| Legionarii Clibanariorum | Armoured wall | No limit | 200 | 46 → 54 | 11 → 10 | 7 → 12 | 26 | 4 | 18 → 12 | 52 → 54 | 70 | 1 |
+| Evocata Germanica | Armour breakers | 5 | 200 → 240 | 38 → 40 | 12 → 16 | 8 | 28 → 26 | 4 → 14 | 22 → 34 | 52 | 70 | 1 |
+
+Men are at the largest unit size. The limits per army are DeI's own and apply to the player in campaigns.
 
 Nothing else changes: reforms, research, recruitment, costs, buildings and other units stay as DeI has them. The changes
 belong to the units, so an AI Rome that reaches the Imperial reforms gets them too.

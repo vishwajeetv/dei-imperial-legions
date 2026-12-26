@@ -12,13 +12,14 @@ import sys
 NAME = '!!!_imperial_legions'
 
 #  unit: (men, armour, melee attack, melee defence, damage, AP damage, charge, morale, bonus HP, pila)
+#  Bonus HP is added to the 70 every one of these soldiers has in DeI's battle_entities table.
 DESIGN = {
-    'Rom_Legionary_Cohort':             (240, 46, 13, 10, 30, 6, 20, 54, 10, 2),   # backbone
-    'Rom_Evocati_Cohort':               (240, 50, 13, 15, 28, 6, 18, 62, 15, 1),   # shield wall
-    'Rom_Eagle_Cohort':                 (480, 50, 14, 12, 30, 6, 20, 75, 15, 1),   # anchor
-    'Rom_Praetorian_Guard':             (200, 50, 19, 12, 36, 10, 28, 68, 20, 1),  # elite killers
-    'Rom_Armour_Legionaries':           (200, 60, 11, 10, 28, 6, 16, 60, 15, 1),   # armoured wall
-    'Rom_Vexillatio_Evocata_Germanica': (240, 43, 16, 8, 26, 16, 34, 58, 20, 1),   # armour breakers
+    'Rom_Legionary_Cohort':             (240, 42, 12, 8, 26, 4, 18, 50, 0, 2),    # main line
+    'Rom_Evocati_Cohort':               (240, 44, 10, 16, 26, 4, 14, 56, 0, 1),   # shield wall
+    'Rom_Eagle_Cohort':                 (480, 44, 14, 10, 28, 4, 16, 62, 10, 1),  # core
+    'Rom_Praetorian_Guard':             (200, 48, 20, 14, 34, 10, 28, 58, 20, 1), # elite killers
+    'Rom_Armour_Legionaries':           (200, 54, 10, 12, 26, 4, 12, 54, 0, 1),   # armoured wall
+    'Rom_Vexillatio_Evocata_Germanica': (240, 40, 16, 8, 26, 14, 34, 52, 0, 1),   # armour breakers
 }
 
 # Column layouts. i int32, f float, b bool, s string, o optional string
