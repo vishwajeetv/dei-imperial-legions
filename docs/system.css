@@ -42,7 +42,7 @@ code{font-size:.9em;color:var(--bone);overflow-wrap:anywhere}
 /* top bar */
 .bar-top{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:1px solid var(--iron-2);display:flex;align-items:center;gap:8px 28px;padding:0 var(--gutter);min-height:60px;font:600 18px/1 var(--ui)}
 .bar-top a{text-decoration:none;padding:14px 0}.bar-top .brand{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 17px/1 var(--display)}
-.brand svg{width:22px;height:34px}
+.brand svg{width:22px;height:34px}.brand img{width:27px;height:44px}
 @media(max-width:640px){.bar-top .opt{display:none}}
 
 /* buttons */

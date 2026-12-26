@@ -1,3 +1,5 @@
+<img src="docs/art/logo.png" alt="Mod logo: a legionary's scutum" width="160">
+
 # DeI Imperial Roman Legions
 
 ![The six Imperial legion units standing together in ancient Rome](docs/art/cover.jpg)

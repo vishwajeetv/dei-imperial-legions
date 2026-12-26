@@ -121,6 +121,8 @@ def main():
         if name == 'logo':
             img.resize((512, 512), Image.LANCZOS).save(DOCS / 'logo.png', optimize=True)
             img.resize((256, 256), Image.LANCZOS).save(DOCS / 'logo-256.png', optimize=True)
+            w = img.width  # the shield alone, for the page header
+            img.crop((round(w * .22), round(w * .035), round(w * .79), round(w * .965))).resize((157, 256), Image.LANCZOS).save(DOCS / 'logo-shield.png', optimize=True)
             continue
         width = min(img.width, 1920)
         img.resize((width, round(img.height * width / img.width)), Image.LANCZOS).save(DOCS / f'{name}.jpg', quality=84)
